@@ -1,6 +1,6 @@
 # k-ui-virtual
 
-K1215 · 虚拟列表 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1215 · 虚拟列表 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 虚拟滚动列表可见行窗口计算器，依据行高、视口高度、滚动偏移与过扫描行数计算精确渲染区间 [start, end)。
 
@@ -11,7 +11,7 @@ K1215 · 虚拟列表 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ui_virtual;`：
 
 ```sh
-k add kense-labs/k-ui-virtual --version "^0.1.0"
+k add kense-labs/k-ui-virtual --version "^0.1.1"
 k lock
 k audit
 ```

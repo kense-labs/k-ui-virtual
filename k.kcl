@@ -1,6 +1,6 @@
 package {
     name = "ui_virtual"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1215 K 虚拟列表 (用户界面 / 界面基础)"

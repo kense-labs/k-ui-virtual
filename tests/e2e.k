@@ -14,5 +14,8 @@ fn main() {
     var empty = ui_virtual::VirtualSpec { total_rows: 0, row_h: 20, viewport_h: 100, scroll_y: 0, overscan: 1 };
     let r2 = ui_virtual::visible_rows(empty);
     assert(r2.ok && r2.rendered_count == 0);
+    assert(ui_virtual::virtual_diagnostic(0) == "ok");
+    assert(ui_virtual::virtual_diagnostic(1) == "invalid_virtual_list_spec");
+    assert(ui_virtual::virtual_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }

@@ -1,0 +1,8 @@
+{
+  "scope": "虚拟滚动列表可见行窗口计算器，依据行高、视口高度、滚动偏移与过扫描行数计算精确渲染区间 [start, end)。",
+  "domain": "总行数、行高、视口高度、滚动位置与过扫描共 48 组可见行切片验证。",
+  "mutant": [
+    "    let start = if first > spec.overscan { first - spec.overscan } else { 0 };",
+    "    let start = first;"
+  ]
+}

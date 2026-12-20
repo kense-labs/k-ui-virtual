@@ -1,9 +1,35 @@
 # k-ui-virtual
 
-**规划中 · Planned** · K1215 · P3 · [MIT](LICENSE)
+K1215 · 虚拟列表 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的虚拟列表库，属于「用户界面 / 界面基础」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+虚拟滚动列表可见行窗口计算器，依据行高、视口高度、滚动偏移与过扫描行数计算精确渲染区间 [start, end)。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/ui.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 架构与安装
 
-This is a proposed K library. No runtime or release is available yet.
+根门面 [`ui_virtual.k`](ui_virtual.k) 暴露公开类型与 API，核心实现隔离在 [`internal/`](internal/) 目录。
+
+在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ui_virtual;`：
+
+```sh
+k add kense-labs/k-ui-virtual --version "^0.1.0"
+k lock
+k audit
+```
+
+## 本地验证与版本演进
+
+[实现](ui_virtual.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+
+```sh
+k task ci
+# 或分步执行：
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+k publish --dry-run
+```
+
+验证域：总行数、行高、视口高度、滚动位置与过扫描共 48 组可见行切片验证。
+
+[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。

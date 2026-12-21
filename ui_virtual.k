@@ -19,13 +19,13 @@ struct VisibleWindow {
     rendered_count: i64  = 0,
 }
 
-fn virtual_diagnostic(rc: i64) -> const u8[:] {
+inline fn virtual_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_virtual_list_spec"; }
     return "unknown_error";
 }
 
-fn visible_rows(spec: VirtualSpec&) -> VisibleWindow {
+inline fn visible_rows(spec: VirtualSpec&) -> VisibleWindow {
     if spec.total_rows < 0 || spec.row_h <= 0 || spec.viewport_h <= 0 || spec.scroll_y < 0 || spec.overscan < 0 {
         return VisibleWindow { ok: false, rc: 1, .. };
     }
